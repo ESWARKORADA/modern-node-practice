@@ -1,12 +1,16 @@
 const express = require('express');
 const router = express.Router();
-const {createUser, getUser} = require('../controls/userControls.js');
+const {createUser, getUser, getAllUsers, updateUser, deleteUser} = require('../controls/userControls.js');
 const checkApiCall = require('../middleware/authMiddleware.js');
 
-router.post('/createUser', checkApiCall, createUser);
+router.post('/createUser', createUser);
 
+router.get('/getAllUsers', getAllUsers);
 
-router.get('/:id', getUser);
+router.get('/getUser/:id', getUser);
 
+router.put('/updateUser', updateUser);
+
+router.delete('/deleteUser/:id', deleteUser);
 
 module.exports = router;

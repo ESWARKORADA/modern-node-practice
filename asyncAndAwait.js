@@ -8,7 +8,7 @@ const PORT = process.env.PORT || 3000;
 
 app.use(express.json());
 app.use(requestLogger);
-app.use('/api/users', userRoutes)
+app.use('/api', userRoutes)
 
 app.post('/api/createUser', (req, res)=>{
     const {userName, role} = req.body;
