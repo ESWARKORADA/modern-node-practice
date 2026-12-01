@@ -9,7 +9,7 @@ router.get('/getAllUsers', getAllUsers);
 
 router.get('/getUser/:id', getUser);
 
-router.put('/updateUser', updateUser);
+router.put('/updateUser/:id', updateUser);
 
 router.delete('/deleteUser/:id', deleteUser);
 
