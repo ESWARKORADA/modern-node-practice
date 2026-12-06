@@ -1,4 +1,5 @@
 const dbPool = require('../config/db');
+const bcrypt = require('bcryptjs');
 
 const createUser = async (req, res) => {
 
@@ -97,4 +98,29 @@ const deleteUser = async (req, res) => {
     }
 }
 
-module.exports = { createUser, getUser, getAllUsers, updateUser, deleteUser };
+const registerUser = async (req, res) => {
+
+    try {
+        const { username, role, email, password } = req.body;
+
+        if (!username || !role || !email || !password) {
+            return res.status(400).json({ message: 'username, role, email and password are required...' });
+        }
+
+        const hashedPassword = bcrypt.hash(password, 10);
+
+        const query = 'insert into users(username, role, email, password) values($1, $2, $3, $4) RETURNING id, username, email, role, created_at;'
+        const result = await dbPool.query(query, [username, role, email, hashedPassword]);
+
+        return res.status(201).json({ message: 'User Registered Successfully', user: result.rows[0] });
+    } catch (err) {
+        if (err.code === '23505') {
+            return res.status(409).json({ message: 'Email already Existed' });
+        } else {
+            console.error(err);
+            return res.status(500).json({ message: 'Internal Server Error' });
+        }
+    }
+}
+
+module.exports = { createUser, getUser, getAllUsers, updateUser, deleteUser, registerUser };
