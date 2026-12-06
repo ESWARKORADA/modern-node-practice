@@ -107,7 +107,7 @@ const registerUser = async (req, res) => {
             return res.status(400).json({ message: 'username, role, email and password are required...' });
         }
 
-        const hashedPassword = bcrypt.hash(password, 10);
+        const hashedPassword = await bcrypt.hash(password, 10);
 
         const query = 'insert into users(username, role, email, password) values($1, $2, $3, $4) RETURNING id, username, email, role, created_at;'
         const result = await dbPool.query(query, [username, role, email, hashedPassword]);
